@@ -1,0 +1,396 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172033;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.header {
+  background: linear-gradient(135deg, #14213d, #31572c);
+  color: white;
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: 0 14px 35px rgba(20, 33, 61, 0.2);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  opacity: 0.88;
+  font-size: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  color: #111827;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #d5dce8;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  background: white;
+}
+
+.analyze-btn {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.analyze-btn:hover {
+  background: #1d4ed8;
+}
+
+.result-card {
+  position: sticky;
+  top: 24px;
+}
+
+.empty-state {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  text-align: center;
+  border: 2px dashed #dbe3ef;
+  border-radius: 18px;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  margin-bottom: 24px;
+}
+
+.low-risk {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.medium-risk {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.high-risk {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.probability-circle {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 16px solid #dbeafe;
+  margin: 10px auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.probability-circle span {
+  font-size: 38px;
+  font-weight: 900;
+  color: #1e3a8a;
+}
+
+.probability-circle p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.result-row span {
+  color: #64748b;
+}
+
+.result-row strong {
+  text-align: right;
+  color: #111827;
+}
+
+.explanation {
+  margin-top: 24px;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.explanation h3 {
+  margin-top: 0;
+}
+
+.explanation p {
+  line-height: 1.6;
+  color: #475569;
+}
+
+@media (max-width: 950px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .result-card {
+    position: static;
+  }
+}
+
+@media (max-width: 650px) {
+  .app {
+    padding: 18px;
+  }
+
+  .header {
+    padding: 24px;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.factor-section {
+  margin-top: 24px;
+}
+
+.factor-section h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.flag-list,
+.positive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flag-item,
+.positive-item {
+  margin-bottom: 9px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.flag-item {
+  background: #fff1f2;
+  color: #9f1239;
+  border-left: 4px solid #e11d48;
+}
+
+.positive-item {
+  background: #ecfdf5;
+  color: #166534;
+  border-left: 4px solid #16a34a;
+}
+
+.no-factors {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.section-note {
+  margin-top: -4px;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.shap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shap-risk-item,
+.shap-positive-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.shap-risk-item {
+  background: #fff7ed;
+  color: #9a3412;
+  border-left: 4px solid #f97316;
+}
+
+.shap-positive-item {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-left: 4px solid #3b82f6;
+}
+
+.shap-risk-item strong,
+.shap-positive-item strong {
+  white-space: nowrap;
+}
+
+.ai-summary {
+  margin-top: 26px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border: 1px solid #c7d2fe;
+}
+
+.ai-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ai-summary-header h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 17px;
+}
+
+.ai-summary-header span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ai-summary p {
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.disclaimer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #c7d2fe;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.download-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: #0f766e;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background: #115e59;
+}
+
+.download-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.project-disclaimer {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
