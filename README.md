@@ -2,6 +2,8 @@
 
 A full-stack machine learning application that predicts borrower credit risk, explains the model prediction using SHAP, generates an AI-written assessment summary, and produces a downloadable PDF report.
 
+Live app: https://credit-risk-analyzer-kohl.vercel.app/
+
 ## Project Overview
 
 This application uses the German Credit Risk dataset to classify applicants as low, medium, or high risk based on their financial and personal credit attributes.
