@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+joblib
+shap
+openai
+python-dotenv
+reportlab
+pydantic
+python-multipart
